@@ -1,0 +1,22 @@
+project_id = "cineverse"
+
+[functions.video-config-status]
+verify_jwt = true
+
+[functions.create-video-upload]
+verify_jwt = true
+
+[functions.sync-video-status]
+verify_jwt = true
+
+[functions.video-webhook]
+verify_jwt = false
+
+[functions.create-razorpay-order]
+verify_jwt = true
+
+[functions.verify-razorpay-payment]
+verify_jwt = true
+
+[functions.delete-film]
+verify_jwt = true

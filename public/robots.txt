@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /owner-control
+Disallow: /owner-control/
+Disallow: /creator/dashboard
+Disallow: /creator/upload
+Disallow: /creator/films
+Disallow: /creator/analytics
+Disallow: /creator/settings
+Disallow: /profile
+Disallow: /watchlist
+Disallow: /history

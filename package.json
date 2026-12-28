@@ -1,0 +1,37 @@
+{
+  "name": "cineverse",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CINEVERSE — Every Story Deserves a Screen. Premium independent short-film streaming platform.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build --mode public",
+    "build:public": "tsc -b && vite build --mode public",
+    "build:admin": "tsc -b && vite build --mode admin",
+    "build:all": "tsc -b && vite build --mode public && vite build --mode admin",
+    "typecheck": "tsc -b --noEmit",
+    "preview": "vite preview",
+    "preview:admin": "vite preview --outDir dist-admin --port 4174"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.49.4",
+    "framer-motion": "^15.0.3",
+    "hls.js": "1.6.2",
+    "lucide-react": "0.511.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-router-dom": "7.6.0",
+    "recharts": "2.15.3",
+    "zod": "3.24.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.6",
+    "@types/react": "19.1.2",
+    "@types/react-dom": "19.1.2",
+    "@vitejs/plugin-react": "4.4.1",
+    "tailwindcss": "4.1.6",
+    "typescript": "5.8.3",
+    "vite": "6.3.5"
+  }
+}
