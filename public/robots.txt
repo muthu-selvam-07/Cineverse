@@ -7,6 +7,12 @@ Disallow: /creator/upload
 Disallow: /creator/films
 Disallow: /creator/analytics
 Disallow: /creator/settings
+Disallow: /creator/subscription
+Disallow: /creator/profile
 Disallow: /profile
 Disallow: /watchlist
 Disallow: /history
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://cineverse-seven-nu.vercel.app/sitemap.xml

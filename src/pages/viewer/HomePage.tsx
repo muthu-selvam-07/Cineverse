@@ -18,6 +18,7 @@ import { FilmCard } from '../../components/FilmCard';
 import { FilmRowSkeleton, HeroSkeleton } from '../../components/Skeletons';
 import { SetupBanner } from '../../components/SetupBanner';
 import { CINEMA_EASE, RevealSection } from '../../components/MotionPrimitives';
+import { SeoHead } from '../../components/SeoHead';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
 import { formatCompactNumber, formatDurationShort, getErrorMessage } from '../../lib/format';
@@ -136,6 +137,11 @@ export function HomePage() {
 
   return (
     <div>
+      <SeoHead
+        title="CINEVERSE — Independent Short Film Streaming | Every Story Deserves a Screen"
+        description="CINEVERSE is a curated independent short-film streaming platform connecting filmmakers and audiences worldwide. Watch Tamil, Telugu, Malayalam, Hindi, and international short cinema."
+        path="/"
+      />
       {/* ================================================================= */}
       {/* BAND 1 — WARM IVORY (#F5F0E8) : Editorial Cinematic Hero          */}
       {/* ================================================================= */}

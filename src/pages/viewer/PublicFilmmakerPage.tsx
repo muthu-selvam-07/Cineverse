@@ -9,6 +9,7 @@ import type { CreatorProfile, FilmWithRelations } from '../../types/database';
 import { FilmCard } from '../../components/FilmCard';
 import { EmptyState } from '../../components/EmptyState';
 import { PageTransition } from '../../components/MotionPrimitives';
+import { SeoHead } from '../../components/SeoHead';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
 import { formatCompactNumber, getErrorMessage } from '../../lib/format';
@@ -101,6 +102,21 @@ export function PublicFilmmakerPage() {
 
   return (
     <PageTransition className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 lg:px-10">
+      <SeoHead
+        title={`${creator.display_name} — Filmmaker Profile | CINEVERSE`}
+        description={creator.bio || `Watch independent short films directed by ${creator.display_name} on CINEVERSE.`}
+        path={`/filmmakers/${creator.slug}`}
+        image={creator.avatar_url}
+        type="profile"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: creator.display_name,
+          description: creator.bio || undefined,
+          image: creator.avatar_url || undefined,
+          url: `https://cineverse-seven-nu.vercel.app/filmmakers/${creator.slug}`,
+        }}
+      />
       <div className="cv-card flex flex-col justify-between gap-6 p-8 sm:flex-row sm:items-end">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
           <div className="h-24 w-24 shrink-0 overflow-hidden rounded-full border border-[#DED3C6] bg-[#EDE4D8]">

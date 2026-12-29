@@ -11,6 +11,7 @@ import { FilmCard } from '../../components/FilmCard';
 import { EmptyState } from '../../components/EmptyState';
 import { PosterCardSkeleton } from '../../components/Skeletons';
 import { PageTransition, StaggerGrid, StaggerItem } from '../../components/MotionPrimitives';
+import { SeoHead } from '../../components/SeoHead';
 import { getErrorMessage } from '../../lib/format';
 import { useAuth } from '../../contexts/AuthContext';
 
@@ -105,6 +106,11 @@ export function ExplorePage() {
 
   return (
     <PageTransition>
+      <SeoHead
+        title="Explore Short Films — CINEVERSE"
+        description="Browse and filter curated independent short films by language, genre, country, duration, and release year on CINEVERSE."
+        path="/explore"
+      />
       {/* Warm Ivory Header & Discovery Band */}
       <section className="border-b border-[#DED3C6] bg-[#EDE4D8]">
         <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-10 lg:py-16">

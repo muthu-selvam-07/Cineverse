@@ -37,12 +37,19 @@ export default defineConfig(({ mode }) => {
           if (appMode !== 'admin') return html;
           return html
             .replace(
-              '<title>CINEVERSE — Every Story Deserves a Screen</title>',
+              /<title>[\s\S]*?<\/title>/,
               '<title>CINEVERSE — Owner Control</title>'
             )
             .replace(
+              /<meta name="robots"[^>]*\/>/,
+              '<meta name="robots" content="noindex, nofollow, noarchive" />'
+            )
+            .replace(/<meta name="google-site-verification"[^>]*\/>\s*/g, '')
+            .replace(/<link rel="canonical"[^>]*\/>\s*/g, '')
+            .replace(/<script id="cv-jsonld-site"[\s\S]*?<\/script>\s*/g, '')
+            .replace(
               '<meta name="theme-color" content="#F5F0E8" />',
-              '<meta name="theme-color" content="#25211E" />\n    <meta name="robots" content="noindex, nofollow, noarchive" />'
+              '<meta name="theme-color" content="#25211E" />'
             );
         },
       },

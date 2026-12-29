@@ -13,6 +13,7 @@ import {
 import { BrandLogo } from '../../components/BrandLogo';
 import { SetupBanner } from '../../components/SetupBanner';
 import { RevealSection } from '../../components/MotionPrimitives';
+import { SeoHead } from '../../components/SeoHead';
 
 const BENEFITS = [
   {
@@ -64,6 +65,11 @@ export function CreatorAuthLayout({
 }) {
   return (
     <div className="min-h-screen bg-[#F5F0E8] text-[#25211E]">
+      <SeoHead
+        title="CINEVERSE For Creators — Share Your Short Films"
+        description="Upload your independent short films, reach cinema audiences worldwide, and track real viewer analytics inside CINEVERSE Creator Studio."
+        path="/creator"
+      />
       {/* Independent Creator Portal Header */}
       <header className="sticky top-0 z-40 border-b border-[#DED3C6] bg-[#F5F0E8]/96 backdrop-blur-sm">
         <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-2 px-4 sm:h-[80px] sm:gap-4 sm:px-8 lg:px-10">

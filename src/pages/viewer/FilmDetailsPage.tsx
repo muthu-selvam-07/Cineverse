@@ -36,6 +36,7 @@ import type { CommentItem, FilmWithRelations, ReviewItem } from '../../types/dat
 import { FilmRow } from '../../components/FilmRow';
 import { EmptyState } from '../../components/EmptyState';
 import { PageTransition } from '../../components/MotionPrimitives';
+import { SeoHead } from '../../components/SeoHead';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
 import {
@@ -403,6 +404,41 @@ export function FilmDetailsPage() {
 
   return (
     <PageTransition>
+      <SeoHead
+        title={`${film.title} (${film.release_year}) — Watch on CINEVERSE`}
+        description={(film.tagline || film.description || '').slice(0, 160)}
+        path={`/film/${film.id}`}
+        image={film.thumbnail_url || film.poster_url}
+        type="video.movie"
+        noindex={film.status !== 'approved'}
+        jsonLd={
+          film.status === 'approved'
+            ? {
+                '@context': 'https://schema.org',
+                '@type': 'Movie',
+                name: film.title,
+                description: film.description,
+                image: film.poster_url || film.thumbnail_url || undefined,
+                datePublished: film.published_at || `${film.release_year}-01-01`,
+                duration: `PT${Math.floor(film.duration_seconds / 60)}M${film.duration_seconds % 60}S`,
+                genre: film.genre?.name || undefined,
+                inLanguage: film.language?.name || undefined,
+                director: { '@type': 'Person', name: film.director },
+                ...(film.ratings_count > 0
+                  ? {
+                      aggregateRating: {
+                        '@type': 'AggregateRating',
+                        ratingValue: Number(film.avg_rating).toFixed(1),
+                        ratingCount: film.ratings_count,
+                        bestRating: 5,
+                        worstRating: 1,
+                      },
+                    }
+                  : {}),
+              }
+            : null
+        }
+      />
       {/* Warm Soft Beige Backdrop Monograph Section */}
       <div className="border-b border-[#DED3C6] bg-[#EDE4D8]">
         {(film.thumbnail_url || film.poster_url) && (

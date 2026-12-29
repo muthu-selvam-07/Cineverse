@@ -3,22 +3,97 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CINEVERSE — Every Story Deserves a Screen</title>
+    <title>CINEVERSE — Independent Short Film Streaming | Every Story Deserves a Screen</title>
     <meta
       name="description"
-      content="Discover and stream curated independent short films from visionary filmmakers across the world. Every Story Deserves a Screen."
+      content="CINEVERSE is a curated independent short-film streaming platform connecting filmmakers and audiences worldwide. Watch Tamil, Telugu, Malayalam, Hindi, and international short cinema in HD. Every Story Deserves a Screen."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="application-name" content="CINEVERSE" />
+    <meta name="author" content="CINEVERSE" />
     <meta name="theme-color" content="#F5F0E8" />
     <meta name="google-site-verification" content="xgNbdZX7uaJl7OM6wLVAIc5ZH3z9oq3SE0yrEEI59Z4" />
+    <link rel="canonical" href="https://cineverse-seven-nu.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CINEVERSE" />
+    <meta property="og:title" content="CINEVERSE — Every Story Deserves a Screen" />
+    <meta
+      property="og:description"
+      content="Discover and stream curated independent short films from visionary filmmakers across India and the world on CINEVERSE."
+    />
+    <meta property="og:url" content="https://cineverse-seven-nu.vercel.app/" />
+    <meta property="og:image" content="https://cineverse-seven-nu.vercel.app/posters/hero-monsoon-line.jpg" />
+    <meta property="og:image:alt" content="CINEVERSE — Independent Short Film Streaming Platform" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CINEVERSE — Every Story Deserves a Screen" />
+    <meta
+      name="twitter:description"
+      content="Discover and stream curated independent short films from visionary filmmakers worldwide on CINEVERSE."
+    />
+    <meta name="twitter:image" content="https://cineverse-seven-nu.vercel.app/posters/hero-monsoon-line.jpg" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured Data (JSON-LD) for Google Brand & Search Box Understanding -->
+    <script id="cv-jsonld-site" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://cineverse-seven-nu.vercel.app/#website",
+            "name": "CINEVERSE",
+            "alternateName": ["Cineverse", "CINEVERSE Short Films"],
+            "url": "https://cineverse-seven-nu.vercel.app/",
+            "description": "Every Story Deserves a Screen. Curated independent short-film streaming platform connecting filmmakers and audiences.",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://cineverse-seven-nu.vercel.app/explore?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://cineverse-seven-nu.vercel.app/#organization",
+            "name": "CINEVERSE",
+            "url": "https://cineverse-seven-nu.vercel.app/",
+            "logo": "https://cineverse-seven-nu.vercel.app/favicon.svg",
+            "slogan": "Every Story Deserves a Screen."
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-[#F5F0E8] text-[#25211E] antialiased selection:bg-[#873B45]/18 selection:text-[#25211E]">
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 720px; margin: 48px auto; padding: 0 24px; font-family: Georgia, serif; color: #25211E;">
+        <h1>CINEVERSE — Every Story Deserves a Screen</h1>
+        <p>
+          CINEVERSE is an independent short-film streaming platform connecting visionary filmmakers with audiences worldwide.
+          Stream curated Tamil, Telugu, Malayalam, Hindi, and international short films, or submit your own film inside Cineverse Creator Studio.
+        </p>
+        <p>
+          <a href="/explore">Explore Short Films</a> ·
+          <a href="/trending">Trending Films</a> ·
+          <a href="/latest">New Releases</a> ·
+          <a href="/creator">Cineverse For Creators</a>
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

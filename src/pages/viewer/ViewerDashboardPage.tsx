@@ -31,6 +31,7 @@ import type {
 import { FilmCard } from '../../components/FilmCard';
 import { EmptyState } from '../../components/EmptyState';
 import { PageTransition } from '../../components/MotionPrimitives';
+import { SeoHead } from '../../components/SeoHead';
 import { formatDuration, formatRelativeDate, getErrorMessage } from '../../lib/format';
 
 type TabKey = 'watchlist' | 'continue' | 'history' | 'liked' | 'following' | 'notifications' | 'settings';
@@ -205,6 +206,11 @@ export function ViewerDashboardPage({ defaultTab = 'watchlist' }: { defaultTab?:
 
   return (
     <PageTransition>
+      <SeoHead
+        title="My Library — CINEVERSE"
+        path="/profile"
+        noindex
+      />
       {/* Header Band */}
       <div className="border-b border-[#DED3C6] bg-[#EDE4D8]">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-6 px-5 py-12 sm:px-8 lg:px-10">

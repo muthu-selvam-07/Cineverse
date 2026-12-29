@@ -7,6 +7,7 @@ import { FilmCard } from '../../components/FilmCard';
 import { EmptyState } from '../../components/EmptyState';
 import { PosterCardSkeleton } from '../../components/Skeletons';
 import { PageTransition, StaggerGrid, StaggerItem } from '../../components/MotionPrimitives';
+import { SeoHead } from '../../components/SeoHead';
 import { getErrorMessage } from '../../lib/format';
 import { useAuth } from '../../contexts/AuthContext';
 
@@ -39,6 +40,15 @@ export function CollectionPage({ mode }: { mode: 'trending' | 'latest' }) {
 
   return (
     <PageTransition>
+      <SeoHead
+        title={isTrending ? 'Trending Short Films — CINEVERSE' : 'New Releases — CINEVERSE'}
+        description={
+          isTrending
+            ? 'Watch the most watched and highest-rated independent short films trending on CINEVERSE.'
+            : 'Discover the newest approved independent short films released on CINEVERSE.'
+        }
+        path={isTrending ? '/trending' : '/latest'}
+      />
       <section className="border-b border-[#DED3C6] bg-[#EDE4D8]">
         <div className="mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
           <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#873B45]">
