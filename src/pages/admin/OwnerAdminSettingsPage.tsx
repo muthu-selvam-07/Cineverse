@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Save } from 'lucide-react';
+import { Save, KeyRound, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { fetchAdminSettings, updateAdminSettings } from '../../services/adminService';
+import { supabase } from '../../lib/supabase';
 import type { PlatformSettings } from '../../config/features';
 import type { SubscriptionPlan } from '../../types/database';
 import { useToast } from '../../contexts/ToastContext';
@@ -16,6 +17,42 @@ export function OwnerAdminSettingsPage() {
 
   const [maxMinutes, setMaxMinutes] = useState(20);
   const [maxStorageMb, setMaxStorageMb] = useState(200);
+
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [pwBusy, setPwBusy] = useState(false);
+  const [pwError, setPwError] = useState<string | null>(null);
+  const [pwSaved, setPwSaved] = useState(false);
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPwError(null);
+    setPwSaved(false);
+    if (newPassword.length < 8) {
+      setPwError('New password must be at least 8 characters long.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPwError('Passwords do not match.');
+      return;
+    }
+    setPwBusy(true);
+    try {
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) {
+        setPwError(error.message || 'Could not update password. Try signing in again.');
+        return;
+      }
+      setNewPassword('');
+      setConfirmPassword('');
+      setPwSaved(true);
+      success('Owner account password updated.');
+    } catch {
+      setPwError('Unable to update password right now.');
+    } finally {
+      setPwBusy(false);
+    }
+  };
 
   useEffect(() => {
     fetchAdminSettings()
@@ -209,6 +246,77 @@ export function OwnerAdminSettingsPage() {
           </tbody>
         </table>
       </section>
+
+      {/* Owner Account Security — Change Password */}
+      <form onSubmit={handleChangePassword} className="cv-card space-y-5 p-6 sm:p-8">
+        <div>
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#873B45]">
+            Account Security
+          </p>
+          <h2 className="mt-1 font-serif text-2xl font-medium text-[#25211E]">
+            Change Owner Password
+          </h2>
+          <p className="mt-1 text-xs text-[#5C534B]">
+            Updates your password directly in Supabase Auth. Use at least 8 characters.
+          </p>
+        </div>
+
+        {pwError && (
+          <div className="flex items-start gap-2.5 rounded-md border border-[#DFBDC2] bg-[#F2E4E6] px-4 py-3 text-xs text-[#8C2F39]">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>{pwError}</span>
+          </div>
+        )}
+
+        {pwSaved && (
+          <div className="flex items-start gap-2.5 rounded-md border border-[#C3D6CA] bg-[#E8F0EB] px-4 py-3 text-xs text-[#244B37]">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2F5D46]" />
+            <span>Your owner password has been updated securely.</span>
+          </div>
+        )}
+
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label className="cine-label" htmlFor="settings-new-pw">New Password</label>
+            <input
+              id="settings-new-pw"
+              type="password"
+              required
+              minLength={8}
+              autoComplete="new-password"
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              placeholder="At least 8 characters"
+              className="cine-input"
+            />
+          </div>
+          <div>
+            <label className="cine-label" htmlFor="settings-confirm-pw">Confirm New Password</label>
+            <input
+              id="settings-confirm-pw"
+              type="password"
+              required
+              minLength={8}
+              autoComplete="new-password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              placeholder="Re-enter new password"
+              className="cine-input"
+            />
+          </div>
+        </div>
+
+        <div className="flex justify-end border-t border-[#DED3C6] pt-5">
+          <button
+            type="submit"
+            disabled={pwBusy}
+            className="inline-flex items-center gap-2 rounded-sm bg-[#25211E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#FFFCF7] hover:bg-[#873B45] disabled:opacity-50"
+          >
+            <KeyRound className="h-4 w-4" />
+            <span>{pwBusy ? 'Updating...' : 'Update Password'}</span>
+          </button>
+        </div>
+      </form>
     </div>
   );
 }

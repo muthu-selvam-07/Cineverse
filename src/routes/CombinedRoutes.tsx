@@ -67,6 +67,9 @@ const OwnerAdminLayout = lazy(() =>
 const OwnerAdminLoginPage = lazy(() =>
   import('../pages/admin/OwnerAdminLoginPage').then((m) => ({ default: m.OwnerAdminLoginPage }))
 );
+const OwnerAdminResetPasswordPage = lazy(() =>
+  import('../pages/admin/OwnerAdminResetPasswordPage').then((m) => ({ default: m.OwnerAdminResetPasswordPage }))
+);
 const OwnerAdminOverviewPage = lazy(() =>
   import('../pages/admin/OwnerAdminOverviewPage').then((m) => ({ default: m.OwnerAdminOverviewPage }))
 );
@@ -120,6 +123,7 @@ export function AppRoutes() {
 
       <Route path="/owner-control" element={<Navigate to="/owner-control/login" replace />} />
       <Route path="/owner-control/login" element={<OwnerAdminLoginPage />} />
+      <Route path="/owner-control/reset-password" element={<OwnerAdminResetPasswordPage />} />
       <Route element={<OwnerAdminLayout />}>
         <Route path="/owner-control/dashboard" element={<OwnerAdminOverviewPage />} />
         <Route path="/owner-control/users" element={<OwnerAdminUsersPage />} />

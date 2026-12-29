@@ -7,6 +7,9 @@ const OwnerAdminLayout = lazy(() =>
 const OwnerAdminLoginPage = lazy(() =>
   import('../pages/admin/OwnerAdminLoginPage').then((m) => ({ default: m.OwnerAdminLoginPage }))
 );
+const OwnerAdminResetPasswordPage = lazy(() =>
+  import('../pages/admin/OwnerAdminResetPasswordPage').then((m) => ({ default: m.OwnerAdminResetPasswordPage }))
+);
 const OwnerAdminOverviewPage = lazy(() =>
   import('../pages/admin/OwnerAdminOverviewPage').then((m) => ({ default: m.OwnerAdminOverviewPage }))
 );
@@ -32,6 +35,7 @@ export function AppRoutes() {
       {/* ISOLATED OWNER ADMIN DEPLOYMENT (admin.cineverse.com) */}
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/login" element={<OwnerAdminLoginPage />} />
+      <Route path="/reset-password" element={<OwnerAdminResetPasswordPage />} />
       <Route element={<OwnerAdminLayout />}>
         <Route path="/dashboard" element={<OwnerAdminOverviewPage />} />
         <Route path="/users" element={<OwnerAdminUsersPage />} />

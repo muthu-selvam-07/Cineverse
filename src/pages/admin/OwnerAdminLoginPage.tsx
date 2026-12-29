@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShieldCheck, Lock, AlertCircle } from 'lucide-react';
+import { ShieldCheck, Lock, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
@@ -18,7 +18,9 @@ export function OwnerAdminLoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
+  const [resetBusy, setResetBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [resetMessage, setResetMessage] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isLoading && user && isAdmin) {
@@ -58,6 +60,31 @@ export function OwnerAdminLoginPage() {
     }
   };
 
+  const handleForgotPassword = async () => {
+    setErrorMsg(null);
+    setResetMessage(null);
+    const trimmed = email.trim();
+    if (!trimmed) {
+      setErrorMsg('Enter your administrator email first, then click "Forgot password?".');
+      return;
+    }
+    setResetBusy(true);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(trimmed, {
+        redirectTo: `${window.location.origin}${ADMIN_BASE}/reset-password`,
+      });
+      if (error) {
+        setErrorMsg('Could not send reset email. Check the address or try again shortly.');
+        return;
+      }
+      setResetMessage('If this email matches an account, a password reset link has been sent.');
+    } catch {
+      setErrorMsg('Unable to send reset email right now.');
+    } finally {
+      setResetBusy(false);
+    }
+  };
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#F5F0E8] px-5 py-12 text-[#25211E]">
       <div className="w-full max-w-md overflow-hidden rounded-md border border-[#D5C8B9] bg-[#FFFCF7] shadow-[0_24px_60px_-24px_rgba(37,33,30,0.22)]">
@@ -83,6 +110,13 @@ export function OwnerAdminLoginPage() {
             <div className="flex items-start gap-2.5 rounded-md border border-[#DFBDC2] bg-[#F2E4E6] px-4 py-3 text-xs text-[#8C2F39]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{errorMsg}</span>
+            </div>
+          )}
+
+          {resetMessage && (
+            <div className="flex items-start gap-2.5 rounded-md border border-[#C3D6CA] bg-[#E8F0EB] px-4 py-3 text-xs text-[#244B37]">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2F5D46]" />
+              <span>{resetMessage}</span>
             </div>
           )}
 
@@ -123,9 +157,19 @@ export function OwnerAdminLoginPage() {
             <span>{busy ? 'Verifying...' : 'Sign In to Control Center'}</span>
           </button>
 
-          <p className="pt-2 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-[#766D65]">
-            Public registration is disabled
-          </p>
+          <div className="flex items-center justify-between pt-1">
+            <button
+              type="button"
+              disabled={resetBusy}
+              onClick={handleForgotPassword}
+              className="text-xs font-medium text-[#873B45] underline underline-offset-4 hover:text-[#6E2E37] disabled:opacity-50"
+            >
+              {resetBusy ? 'Sending reset link...' : 'Forgot password?'}
+            </button>
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#766D65]">
+              No public signup
+            </span>
+          </div>
         </form>
       </div>
     </div>
